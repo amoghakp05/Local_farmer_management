@@ -138,7 +138,7 @@ cp .env.example .env.local
 Edit `.env.local` with your values:
 ```env
 # Next.js Application URL
-NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_PUBLIC_APP_URL=http://localhost:3030
 NEXT_PUBLIC_DEFAULT_LOCALE=en
 
 # Supabase (Optional: in-memory mock repository works automatically)
@@ -159,7 +159,7 @@ ENCRYPTION_SECRET=your-32-char-random-secret-here
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3030](http://localhost:3030) in your browser.
 
 ---
 

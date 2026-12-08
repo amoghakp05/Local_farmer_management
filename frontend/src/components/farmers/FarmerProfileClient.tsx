@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { useToast } from "@/components/ui/Toast";
+import { VoiceInput } from "@/components/ai/VoiceInput";
 import {
   MapPin,
   Calendar,
@@ -442,14 +443,16 @@ export function FarmerProfileClient({ farmer, listings }: FarmerProfileClientPro
               <label className="text-xs font-semibold text-[var(--earth-charcoal)] block mb-1.5">
                 Review Comments
               </label>
-              <textarea
-                rows={3}
-                value={comment}
-                onChange={(e) => setComment(e.target.value)}
-                placeholder="Describe freshness, communication, weight accuracy, and mandi delivery experience..."
-                className="w-full p-3 rounded-xl border border-[var(--earth-border)] text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[var(--forest-700)] text-[var(--earth-ink)]"
-                required
-              />
+              <VoiceInput buttonPlacement="beside">
+                <textarea
+                  rows={3}
+                  value={comment}
+                  onChange={(e) => setComment(e.target.value)}
+                  placeholder="Describe freshness, communication, weight accuracy, and mandi delivery experience..."
+                  className="w-full p-3 rounded-xl border border-[var(--earth-border)] text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[var(--forest-700)] text-[var(--earth-ink)]"
+                  required
+                />
+              </VoiceInput>
             </div>
 
             <div className="flex justify-end gap-2.5">

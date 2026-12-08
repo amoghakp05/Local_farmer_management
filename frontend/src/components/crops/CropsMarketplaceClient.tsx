@@ -26,6 +26,8 @@ import {
   RotateCcw,
   Sparkles,
 } from "lucide-react";
+import { VoiceInput } from "@/components/ai/VoiceInput";
+import { SmartSearchButton } from "@/components/ai/SmartSearchButton";
 
 function MarketplaceInner() {
   const router = useRouter();
@@ -269,13 +271,16 @@ function MarketplaceInner() {
             </button>
           </div>
 
-          <Input
-            label="Search Produce"
-            placeholder="Tomatoes, Ragi, Farmer..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            leftIcon={<Search className="w-4 h-4" />}
-          />
+          <VoiceInput buttonPlacement="beside">
+            <Input
+              label="Search Produce"
+              placeholder="Tomatoes, Ragi, Farmer..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              leftIcon={<Search className="w-4 h-4" />}
+            />
+          </VoiceInput>
+          {process.env.NEXT_PUBLIC_AI_ENABLED === "true" && <SmartSearchButton query={searchQuery} onApplyFilters={(f) => { setSearchQuery(f.q); setSelectedCategory(f.category); setSelectedDistrict(f.district); setIsOrganicOnly(f.organic); setSelectedGrade(f.grade); setSortBy(f.sort); }} />}
 
           <Select
             label="Crop Category"

@@ -7,6 +7,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { AuthProvider } from "@/lib/auth/auth-context";
 import { PwaProvider } from "@/components/pwa/PwaProvider";
+import { AiMount } from "@/components/ai/AiMount";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -107,6 +108,7 @@ export default function RootLayout({
                   </main>
                   <Footer />
                 </SmoothScrollProvider>
+                {process.env.NEXT_PUBLIC_AI_ENABLED === "true" && <AiMount />}
               </PwaProvider>
             </AuthProvider>
           </ToastProvider>

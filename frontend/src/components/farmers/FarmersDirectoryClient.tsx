@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { ShieldVerifiedIcon, OrganicLeafIcon, SproutIcon, WheatIcon } from "@/components/icons";
 import { Search, MapPin, Award, Phone, ArrowRight, Star } from "lucide-react";
+import { VoiceInput } from "@/components/ai/VoiceInput";
 
 export function FarmersDirectoryClient() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -70,12 +71,14 @@ export function FarmersDirectoryClient() {
         {/* Search & Filter Bar */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mt-6">
           <div className="relative sm:col-span-1">
-            <Input
-              placeholder="Search farmer name or crop..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full"
-            />
+            <VoiceInput buttonPlacement="beside">
+              <Input
+                placeholder="Search farmer name or crop..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full"
+              />
+            </VoiceInput>
           </div>
 
           <Select

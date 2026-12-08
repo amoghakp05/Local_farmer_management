@@ -31,6 +31,10 @@ import {
   Sparkles,
 } from "lucide-react";
 import { SproutIcon, OrganicLeafIcon, ShieldVerifiedIcon } from "@/components/icons";
+import { VoiceInput } from "@/components/ai/VoiceInput";
+import { VoiceListingAssist } from "@/components/ai/VoiceListingAssist";
+import { PriceAdvisorCard } from "@/components/ai/PriceAdvisorCard";
+import { PhotoGradeButton } from "@/components/ai/PhotoGradeButton";
 
 interface InquiryItem {
   id: string;
@@ -676,6 +680,7 @@ export default function FarmerDashboardPage() {
         title="List New Harvest Batch"
         description="Fill in your batch details to publish immediately to the Karnataka Mandi network."
       >
+        {process.env.NEXT_PUBLIC_AI_ENABLED === "true" && <VoiceListingAssist onApply={(d) => { if (d.crop) setNewCropName(d.crop); setNewPrice(d.price !== null ? String(d.price) : ""); setNewQuantity(d.quantity !== null ? String(d.quantity) : ""); if (d.unit) setNewUnit(d.unit); if (d.grade) setNewGrade(d.grade); if (d.organic !== null) setNewIsOrganic(d.organic); if (d.notes || d.district) setNewDescription([d.district, d.notes].filter(Boolean).join(" — ")); }} />}
         <form onSubmit={handleCreateListing} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Select
@@ -729,6 +734,8 @@ export default function FarmerDashboardPage() {
             />
           </div>
 
+          {process.env.NEXT_PUBLIC_AI_ENABLED === "true" && <PriceAdvisorCard crop={newCropName} unit={newUnit === "quintal" ? "quintal" : "kg"} grade={newGrade} isOrganic={newIsOrganic} askingPrice={Number(newPrice) || undefined} />}
+
           {/* Photo upload placeholder / preview */}
           <div>
             <label className="text-xs font-semibold text-[var(--earth-charcoal)] block mb-1">
@@ -745,6 +752,8 @@ export default function FarmerDashboardPage() {
             </div>
           </div>
 
+          {process.env.NEXT_PUBLIC_AI_ENABLED === "true" && <PhotoGradeButton crop={newCropName} currentGrade={newGrade} onApplyGrade={(g) => setNewGrade(`Grade ${g}`)} />}
+
           <div className="flex items-center justify-between p-3 rounded-xl bg-[var(--surface-warm)]">
             <span className="text-xs font-semibold text-[var(--earth-charcoal)]">
               100% Certified Organic Lot
@@ -757,12 +766,14 @@ export default function FarmerDashboardPage() {
             />
           </div>
 
-          <Input
-            label="Harvest Notes / Description"
-            placeholder="Plucked this morning at 06:00 AM. Cleaned and crates ready..."
-            value={newDescription}
-            onChange={(e) => setNewDescription(e.target.value)}
-          />
+          <VoiceInput buttonPlacement="beside">
+            <Input
+              label="Harvest Notes / Description"
+              placeholder="Plucked this morning at 06:00 AM. Cleaned and crates ready..."
+              value={newDescription}
+              onChange={(e) => setNewDescription(e.target.value)}
+            />
+          </VoiceInput>
 
           <div className="pt-2 flex gap-3">
             <Button

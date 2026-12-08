@@ -27,6 +27,7 @@ import {
   Info,
 } from "lucide-react";
 import { OrganicLeafIcon, ShieldVerifiedIcon, WheatIcon } from "@/components/icons";
+import { PriceAdvisorCard } from "@/components/ai/PriceAdvisorCard";
 
 interface CropDetailClientProps {
   listing: ApiListing;
@@ -236,6 +237,7 @@ export function CropDetailClient({
             currentPrice={listing.pricePerUnit}
             unit={listing.unit}
           />
+          {process.env.NEXT_PUBLIC_AI_ENABLED === "true" && <PriceAdvisorCard crop={listing.cropName} cropId={listing.cropId} unit={listing.unit === "quintal" ? "quintal" : "kg"} grade={listing.qualityGrade} isOrganic={listing.isOrganic} askingPrice={listing.pricePerUnit} excludeListingId={listing.id} />}
         </div>
 
         {/* Right Column: Pricing, Stock, Order Calculator, & Farmer Card */}

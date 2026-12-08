@@ -20,6 +20,7 @@ import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Badge } from "@/components/ui/Badge";
 import { useToast } from "@/components/ui/Toast";
+import { VoiceInput } from "@/components/ai/VoiceInput";
 
 export function ContactClient() {
   const { toast } = useToast();
@@ -267,15 +268,17 @@ export function ContactClient() {
                 >
                   Message *
                 </label>
-                <textarea
-                  id="contact-message"
-                  rows={4}
-                  required
-                  placeholder="Describe your inquiry, crop lot ID, or requirement in detail..."
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--earth-border)] bg-white text-sm text-[var(--earth-ink)] focus:outline-none focus:ring-2 focus:ring-[var(--forest-700)] focus:border-transparent transition-all resize-y"
-                />
+                <VoiceInput buttonPlacement="beside">
+                  <textarea
+                    id="contact-message"
+                    rows={4}
+                    required
+                    placeholder="Describe your inquiry, crop lot ID, or requirement in detail..."
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--earth-border)] bg-white text-sm text-[var(--earth-ink)] focus:outline-none focus:ring-2 focus:ring-[var(--forest-700)] focus:border-transparent transition-all resize-y"
+                  />
+                </VoiceInput>
               </div>
 
               <div className="pt-2">
